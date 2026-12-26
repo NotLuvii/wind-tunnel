@@ -1,0 +1,26 @@
+{
+  "name": "wind-tunnel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "wasm": "asc wasm/flow.ts -o src/flow.wasm -O3 --runtime stub --enable simd --noAssert --converge",
+    "predev": "npm run -s wasm",
+    "pretest": "npm run -s wasm",
+    "prebuild": "npm run -s wasm"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "assemblyscript": "^0.28.21",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0"
+  }
+}

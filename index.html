@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind Tunnel: shape a car in clay and watch the air</title>
+<meta name="description" content="Shape a car in clay, watch the air go round it, and see what makes drag.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dfe4e8'/%3E%3Cpath d='M4 21c1-5 6-5 8-9 2-3 9-3 11 0 1 3 5 3 5 9z' fill='%23b4683a'/%3E%3C/svg%3E">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<header><h1>Wind Tunnel</h1><p>Shape the clay and watch the air. Less drag means a faster car on less fuel.</p></header>
+<main>
+  <div id="stage"><canvas id="air" tabindex="0" role="application" aria-label="Side view of a clay car in a wind tunnel. Arrow keys move the tool, Space uses it."></canvas><p id="state" role="status"></p></div>
+  <div id="bench">
+    <div class="group" role="group" aria-label="Start from"><span>Start from</span><div id="models"></div></div>
+    <div class="group" role="group" aria-label="Tool"><span>Tool</span><div id="tools">
+      <button data-tool="add">Add clay</button><button data-tool="carve">Carve</button><button data-tool="smooth">Smooth</button>
+      <label>Size <input id="size" type="range" min="2" max="14" step="0.5" value="6"></label><button id="undo">Undo</button></div></div>
+    <div class="group" role="group" aria-label="Show"><span>Show</span><div id="views"><button data-view="pressure">Pressure</button><button data-view="speed">Speed</button><button id="pause">Pause</button></div></div>
+  </div>
+  <section id="reading" aria-label="Results">
+    <div id="drag"><h2>Drag <b id="cd">0.00</b></h2><div id="scale"></div></div>
+    <div id="why"><h2>Where it comes from</h2><dl><div><dt>Push on the front</dt><dd><i id="front"></i><b></b></dd></div><div><dt>Pull from behind</dt><dd><i id="rear"></i><b></b></dd></div></dl><p id="advice"></p></div>
+    <div id="lift"><h2 id="liftname">Lift</h2><p id="lifttext"></p><button id="save" disabled>Save this shape</button></div>
+  </section>
+  <section id="shelf" hidden><h2>Your shapes, slipperiest first</h2><ol id="saved"></ol></section>
+</main>
+<footer><p>A flat slice of air, worked out live in your browser. It’s good for comparing shapes with each other, not with a real car’s numbers. <a href="https://github.com/NotLuvii/wind-tunnel">How it works</a></p></footer>
+</body>
+</html>
